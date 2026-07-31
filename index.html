@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPulse | Next-Generation School Management Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            'edu-navy': '#0B132B',
+            'edu-blue': '#2563EB',
+            'edu-accent': '#38BDF8',
+            'edu-gold': '#F59E0B',
+            'edu-bg': '#F8FAFC',
+          },
+          keyframes: {
+            slowZoom: {
+              '0%': { transform: 'scale(1)' },
+              '100%': { transform: 'scale(1.08)' },
+            }
+          },
+          animation: {
+            'slow-zoom': 'slowZoom 20s infinite alternate',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Prevent layout shifting & unwanted horizontal wobble */
+    html {
+      scrollbar-gutter: stable;
+    }
+    body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, rgba(11, 19, 43, 0.88) 0%, rgba(37, 99, 235, 0.65) 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-edu-bg text-slate-800 font-sans antialiased">
+
+  <!-- Fixed Top Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3">
+        <div class="bg-edu-blue text-white p-2.5 rounded-xl shadow-lg shadow-blue-500/30">
+          <i class="fa-solid fa-graduation-cap text-xl"></i>
+        </div>
+        <span class="text-2xl font-extrabold tracking-tight text-edu-navy">Edu<span class="text-edu-blue">Pulse</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#hero" class="hover:text-edu-blue transition">Overview</a>
+        <a href="#modules" class="hover:text-edu-blue transition">Modules</a>
+        <a href="#admissions-finance" class="hover:text-edu-blue transition">Admissions & Finance</a>
+        <a href="#portals" class="hover:text-edu-blue transition">Portals</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button onclick="openSignInModal()" class="hidden sm:block text-sm font-bold text-slate-600 hover:text-edu-navy transition">
+          Sign In
+        </button>
+        <button onclick="openModal()" class="bg-edu-blue hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-blue-500/25 transition flex items-center gap-2">
+          <i class="fa-solid fa-user-plus"></i> New Admission
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Section 1: Hero / Overview Section -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop" 
+         alt="Modern Campus" 
+         class="absolute inset-0 w-full h-full object-cover animate-slow-zoom">
+    
+    <div class="absolute inset-0 hero-gradient"></div>
+
+    <div class="relative max-w-5xl mx-auto px-6 text-center text-white py-16 z-10">
+      <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest text-edu-accent mb-6">
+        <i class="fa-solid fa-sparkles"></i> Enterprise School Management Platform
+      </span>
+      
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight mb-6">
+        Empowering Next-Gen <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-sky-300 to-amber-200">Global Education</span>
+      </h1>
+      
+      <p class="text-base sm:text-xl text-slate-200 max-w-3xl mx-auto mb-10 font-normal leading-relaxed">
+        An all-in-one smart system designed for modern international schools, academies, and universities to automate academics, fees, attendance, and student tracking.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <button onclick="openSignInModal()" class="w-full sm:w-auto bg-edu-blue hover:bg-blue-600 text-white px-8 py-4 rounded-xl text-base font-bold shadow-xl shadow-blue-600/30 transition flex items-center justify-center gap-3">
+          <i class="fa-solid fa-desktop"></i> Explore Admin Portal
+        </button>
+        <a href="#modules" class="w-full sm:w-auto glass-card hover:bg-white/20 text-white px-8 py-4 rounded-xl text-base font-bold transition flex items-center justify-center gap-3">
+          <i class="fa-solid fa-layer-group"></i> View Modules
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
+        <div class="glass-card p-4 rounded-2xl">
+          <p class="text-xs font-medium text-slate-300">Active Students</p>
+          <p class="text-2xl font-extrabold text-white mt-1">120,000+</p>
+        </div>
+        <div class="glass-card p-4 rounded-2xl">
+          <p class="text-xs font-medium text-slate-300">Global Schools</p>
+          <p class="text-2xl font-extrabold text-white mt-1">450+</p>
+        </div>
+        <div class="glass-card p-4 rounded-2xl">
+          <p class="text-xs font-medium text-slate-300">Fee Collection</p>
+          <p class="text-2xl font-extrabold text-emerald-400 mt-1">$42,850</p>
+        </div>
+        <div class="glass-card p-4 rounded-2xl">
+          <p class="text-xs font-medium text-slate-300">Parent Satisfaction</p>
+          <p class="text-2xl font-extrabold text-amber-300 mt-1">4.9 / 5.0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Modules Section -->
+  <section id="modules" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold text-edu-blue uppercase tracking-widest">Platform Modules</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-edu-navy mt-2">Everything Your School Needs</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 bg-blue-50 text-edu-blue rounded-xl flex items-center justify-center text-xl font-bold mb-6">
+            <i class="fa-solid fa-users-gear"></i>
+          </div>
+          <h3 class="text-xl font-bold text-edu-navy mb-3">Student & Staff Management</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Centralized profiles, enrollment records, document vaults, and automated role-based access.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold mb-6">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+          <h3 class="text-xl font-bold text-edu-navy mb-3">Automated Fee & Invoicing</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Multi-currency fee collection, automatic PDF receipt generation, and installment tracker.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl font-bold mb-6">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="text-xl font-bold text-edu-navy mb-3">Academics & Analytics</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Interactive gradebooks, automatic report card generation, and live attendance tracking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Admissions & Finance Section -->
+  <section id="admissions-finance" class="py-20 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+        <div>
+          <span class="text-xs font-bold text-edu-blue uppercase tracking-widest">Control Panel</span>
+          <h2 class="text-3xl font-extrabold text-edu-navy">Admissions & Finance Management</h2>
+        </div>
+        <button onclick="openModal()" class="bg-edu-blue hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-bold text-sm shadow-md transition flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i> Add New Admission
+        </button>
+      </div>
+
+      <!-- Financial & Admission Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold text-slate-400 uppercase">Total Admissions</p>
+          <h3 class="text-2xl font-black text-slate-900 mt-1" id="dash-student-count">0</h3>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold text-slate-400 uppercase">Active Faculty</p>
+          <h3 class="text-2xl font-black text-slate-900 mt-1">84</h3>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold text-slate-400 uppercase">Attendance Rate</p>
+          <h3 class="text-2xl font-black text-emerald-600 mt-1">96.8%</h3>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold text-slate-400 uppercase">Total Fee Collected</p>
+          <h3 class="text-2xl font-black text-blue-600 mt-1">$42,850</h3>
+        </div>
+      </div>
+
+      <!-- Student Directory Table -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+          <h3 class="text-lg font-bold text-slate-900"><i class="fa-solid fa-file-invoice-dollar text-edu-blue mr-2"></i> Admission & Fee Records</h3>
+          <input type="text" id="search-input" onkeyup="filterStudents()" placeholder="Search student name..." class="w-full sm:w-64 px-4 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-edu-blue">
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-600">
+            <thead class="bg-slate-50 text-slate-400 uppercase text-xs font-bold border-b border-slate-100">
+              <tr>
+                <th class="py-3 px-4">Student Name</th>
+                <th class="py-3 px-4">Class</th>
+                <th class="py-3 px-4">Guardian</th>
+                <th class="py-3 px-4">Fee Status</th>
+                <th class="py-3 px-4">Finance Action</th>
+                <th class="py-3 px-4 text-right">Manage</th>
+              </tr>
+            </thead>
+            <tbody id="student-table-body" class="divide-y divide-slate-100">
+              <!-- JS Dynamic Rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 4: Portals Section -->
+  <section id="portals" class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold text-edu-blue uppercase tracking-widest">Role Portals</span>
+        <h2 class="text-3xl font-extrabold text-edu-navy mt-2">Access Dedicated Institutional Portals</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 text-center">
+          <div class="w-14 h-14 bg-blue-100 text-edu-blue rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Admin Portal</h3>
+          <p class="text-slate-500 text-xs mb-6">Manage admissions, staff, fee structure, and complete institution configuration.</p>
+          <button onclick="openSignInModal()" class="w-full bg-edu-blue text-white py-2.5 rounded-xl text-sm font-bold shadow hover:bg-blue-700 transition">Access Admin Panel</button>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 text-center">
+          <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Faculty Portal</h3>
+          <p class="text-slate-500 text-xs mb-6">Mark daily attendance, post exam marks, upload assignments, and issue gradebooks.</p>
+          <button onclick="alert('Faculty Portal Demo Session Active')" class="w-full bg-emerald-600 text-white py-2.5 rounded-xl text-sm font-bold shadow hover:bg-emerald-700 transition">Access Faculty Panel</button>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 text-center">
+          <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Student & Parent Portal</h3>
+          <p class="text-slate-500 text-xs mb-6">View fee status, download invoices, track attendance, and check report cards.</p>
+          <button onclick="alert('Student/Parent Portal Demo Session Active')" class="w-full bg-amber-500 text-white py-2.5 rounded-xl text-sm font-bold shadow hover:bg-amber-600 transition">Access Student Portal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-edu-navy text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-3">
+        <div class="bg-edu-blue text-white p-2 rounded-xl">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <span class="text-xl font-extrabold text-white">EduPulse</span>
+      </div>
+      <p class="text-xs text-slate-400">© 2026 EduPulse Platform Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ADMIN SIGN IN MODAL -->
+  <div id="signin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl relative">
+      <div class="flex justify-between items-center mb-5">
+        <div class="flex items-center gap-2">
+          <div class="bg-edu-blue text-white p-2 rounded-lg text-sm">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Admin Sign In</h3>
+        </div>
+        <button onclick="closeSignInModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <form onsubmit="handleSignIn(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Username / Email</label>
+          <input type="text" id="admin-user" required placeholder="admin@edupulse.com" value="admin@edupulse.com" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-edu-blue">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Password</label>
+          <input type="password" id="admin-pass" required value="••••••••" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-edu-blue">
+        </div>
+        
+        <div class="pt-3 flex justify-end gap-3">
+          <button type="button" onclick="closeSignInModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="bg-edu-blue text-white px-5 py-2 rounded-xl text-sm font-bold shadow-md hover:bg-blue-700">Login & Open Portal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMISSION FORM MODAL -->
+  <div id="student-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl relative">
+      <div class="flex justify-between items-center mb-5">
+        <h3 class="text-lg font-bold text-slate-900">New Student Admission</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <form id="add-student-form" onsubmit="handleAddStudent(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Student Name</label>
+          <input type="text" id="s-name" required class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-edu-blue">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Grade / Class</label>
+          <input type="text" id="s-class" placeholder="e.g. Grade 10-A" required class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-edu-blue">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Guardian Name</label>
+          <input type="text" id="s-guardian" required class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-edu-blue">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Initial Fee Status</label>
+          <select id="s-status" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-edu-blue">
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+        
+        <div class="pt-3 flex justify-end gap-3">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="bg-edu-blue text-white px-5 py-2 rounded-xl text-sm font-bold shadow-md hover:bg-blue-700">Complete Admission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FINANCIAL INVOICE MODAL -->
+  <div id="invoice-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl relative border border-slate-200">
+      <div class="flex justify-between items-center mb-6 border-b pb-4">
+        <div class="flex items-center gap-2">
+          <div class="bg-edu-blue text-white p-2 rounded-lg text-sm">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </div>
+          <span class="font-extrabold text-lg text-edu-navy">Finance Invoice Receipt</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold">
+            <i class="fa-solid fa-print"></i> Print Receipt
+          </button>
+          <button onclick="closeInvoiceModal()" class="text-slate-400 hover:text-slate-600 px-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-700">
+        <div class="flex justify-between text-xs text-slate-500 border-b pb-3">
+          <p><strong>Invoice ID:</strong> #INV-<span id="inv-id"></span></p>
+          <p><strong>Date:</strong> <span id="inv-date"></span></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl text-xs">
+          <div>
+            <p class="text-slate-400 font-semibold uppercase">Student</p>
+            <p class="font-bold text-slate-900 text-sm mt-0.5" id="inv-student-name">-</p>
+          </div>
+          <div>
+            <p class="text-slate-400 font-semibold uppercase">Class</p>
+            <p class="font-bold text-slate-900 text-sm mt-0.5" id="inv-student-class">-</p>
+          </div>
+        </div>
+
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b text-slate-400 uppercase font-bold">
+              <th class="py-2">Fee Head</th>
+              <th class="py-2 text-right">Amount ($)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="py-2 font-medium">Monthly Tuition Fee</td>
+              <td class="py-2 text-right font-bold">$350.00</td>
+            </tr>
+            <tr>
+              <td class="py-2 font-medium">Admission & Campus Charges</td>
+              <td class="py-2 text-right font-bold">$50.00</td>
+            </tr>
+            <tr class="bg-slate-50 font-bold text-slate-900">
+              <td class="py-2.5 px-2">Total Payable Amount</td>
+              <td class="py-2.5 px-2 text-right text-edu-blue text-sm">$400.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="flex justify-between items-center pt-2">
+          <span class="text-xs font-bold text-slate-400 uppercase">Payment Clearance</span>
+          <span id="inv-status-badge"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- Chatbot Toggle Button -->
+<div id="chat-toggle" onclick="toggleChat()" style="position: fixed; bottom: 20px; right: 20px; background: #007bff; color: white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 1000;">
+  💬
+</div>
+
+<!-- Chatbot Popup Box -->
+<div id="chat-box" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 320px; height: 400px; background: white; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); flex-direction: column; overflow: hidden; z-index: 1000;">
+  
+  <!-- Top Header -->
+  <div style="background: #007bff; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+    <span>EduPulse AI Assistant</span>
+    <span onclick="toggleChat()" style="cursor: pointer; font-size: 16px;">✖</span>
+  </div>
+
+  <!-- Middle Scrollable Messages Area -->
+  <div id="chat-messages" style="flex: 1; padding: 12px; overflow-y: auto; background: #f9f9f9; font-size: 14px; display: flex; flex-direction: column; gap: 8px;">
+    <div style="background: #e9ecef; color: #333; padding: 8px 12px; border-radius: 10px; max-width: 85%; align-self: flex-start;">
+      Hello! I am EduPulse Assistant. You can ask me about total students, active status, fees, or project details!
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Input Bar -->
+  <div style="display: flex; border-top: 1px solid #e0e0e0; padding: 8px; background: #ffffff;">
+    <input type="text" id="chat-input" placeholder="Type a message..." style="flex: 1; border: 1px solid #ccc; padding: 8px 12px; border-radius: 6px; outline: none; font-size: 14px;">
+    <button onclick="sendMessage()" style="background: #007bff; color: white; border: none; padding: 8px 14px; margin-left: 6px; border-radius: 6px; cursor: pointer; font-weight: 500;">Send</button>
+  </div>
+
+</div>
+  <!-- JAVASCRIPT LOGIC -->
+ <!-- COMPLETE JAVASCRIPT CODE -->
+  <script>
+    // Local server path
+    const API_URL = "./api.php"; 
+
+    // 1. Fetch Records from PHP Database
+    async function renderStudents() {
+      try {
+        const res = await fetch(API_URL);
+        const students = await res.json();
+
+        const tbody = document.getElementById("student-table-body");
+        tbody.innerHTML = "";
+
+        if (Array.isArray(students)) {
+          students.forEach(s => {
+            const statusBadge = s.status === "Paid" 
+              ? `<span class="bg-emerald-50 text-emerald-600 text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-200">Paid</span>`
+              : `<span class="bg-amber-50 text-amber-600 text-xs font-semibold px-2.5 py-1 rounded-full border border-amber-200">Pending</span>`;
+
+            tbody.innerHTML += `
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-3.5 px-4 font-semibold text-slate-900">${s.name}</td>
+                <td class="py-3.5 px-4">${s.class}</td>
+                <td class="py-3.5 px-4">${s.guardian}</td>
+                <td class="py-3.5 px-4">${statusBadge}</td>
+                <td class="py-3.5 px-4">
+                  <button onclick="generateInvoice('${s.name}', '${s.class}', '${s.status}')" class="text-edu-blue font-semibold text-xs bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100 flex items-center gap-1">
+                    <i class="fa-solid fa-receipt"></i> Print Fee Receipt
+                  </button>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <button onclick="deleteStudent(${s.id})" class="text-rose-500 font-medium text-xs bg-rose-50 px-2 py-1 rounded-lg border border-rose-100"><i class="fa-solid fa-trash"></i> Remove</button>
+                </td>
+              </tr>
+            `;
+          });
+
+          document.getElementById("dash-student-count").innerText = students.length;
+        }
+      } catch (err) {
+        console.error("API Error:", err);
+      }
+    }
+
+    // 2. Add New Student to Database
+    async function handleAddStudent(e) {
+      e.preventDefault();
+
+      const data = {
+        name: document.getElementById("s-name").value,
+        class: document.getElementById("s-class").value,
+        guardian: document.getElementById("s-guardian").value,
+        status: document.getElementById("s-status").value
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+
+        if (result.message) {
+          await renderStudents();
+          closeModal();
+          document.getElementById("add-student-form").reset();
+        } else {
+          alert("Error: " + (result.error || "Failed to add student"));
+        }
+      } catch (err) {
+        console.error("Add Student Error:", err);
+        alert("API Connection Error");
+      }
+    }
+
+    // 3. Delete Student from Database
+    async function deleteStudent(id) {
+      if (confirm("Are you sure you want to delete this record?")) {
+        try {
+          await fetch(`${API_URL}?id=${id}`, { method: "DELETE" });
+          renderStudents();
+        } catch (err) {
+          console.error("Delete Error:", err);
+        }
+      }
+    }
+
+    // Filter/Search
+    function filterStudents() {
+      const query = document.getElementById("search-input").value.toLowerCase();
+      const rows = document.querySelectorAll("#student-table-body tr");
+      
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(query) ? "" : "none";
+      });
+    }
+
+    // Modals Setup
+    function openModal() { 
+      document.getElementById("student-modal").classList.remove("hidden"); 
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal() { 
+      document.getElementById("student-modal").classList.add("hidden"); 
+      document.body.style.overflow = "auto";
+    }
+
+    function openSignInModal() { 
+      document.getElementById("signin-modal").classList.remove("hidden"); 
+      document.body.style.overflow = "hidden";
+    }
+    function closeSignInModal() { 
+      document.getElementById("signin-modal").classList.add("hidden"); 
+      document.body.style.overflow = "auto";
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      closeSignInModal();
+      document.getElementById("admissions-finance").scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function generateInvoice(name, className, status) {
+      document.getElementById("inv-id").innerText = Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("inv-date").innerText = new Date().toLocaleDateString();
+      document.getElementById("inv-student-name").innerText = name;
+      document.getElementById("inv-student-class").innerText = className;
+
+      const badge = document.getElementById("inv-status-badge");
+      if (status === "Paid") {
+        badge.className = "bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1 rounded-full border border-emerald-200";
+        badge.innerText = "PAID";
+      } else {
+        badge.className = "bg-amber-50 text-amber-600 text-xs font-bold px-3 py-1 rounded-full border border-amber-200";
+        badge.innerText = "PENDING";
+      }
+
+      document.getElementById("invoice-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById("invoice-modal").classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    // Direct Database Load Call
+    renderStudents();
+
+    function toggleChat() {
+    const chatBox = document.getElementById('chat-box');
+    if (chatBox.style.display === 'none' || chatBox.style.display === '') {
+      chatBox.style.display = 'flex';
+    } else {
+      chatBox.style.display = 'none';
+    }
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const message = input.value.trim();
+    if (!message) return;
+
+    const messagesContainer = document.getElementById('chat-messages');
+
+    // User ka message display karein
+    messagesContainer.innerHTML += `
+      <div style="background: #007bff; color: white; padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; margin-left: auto; max-width: 80%; width: fit-content;">
+        ${message}
+      </div>
+    `;
+
+    input.value = '';
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    try {
+      // PHP chatbot backend API par request bhejein
+      const response = await fetch('http://localhost/SCHOOL-MANAGEMENT-SYSTEM/chatbot.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: message })
+      });
+
+      const data = await response.json();
+
+      // Bot ka reply display karein
+      messagesContainer.innerHTML += `
+        <div style="background: #e9ecef; color: #333; padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; max-width: 80%; width: fit-content;">
+          ${data.reply}
+        </div>
+      `;
+    } catch (error) {
+      messagesContainer.innerHTML += `
+        <div style="background: #ffe6e6; color: red; padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; max-width: 80%; width: fit-content;">
+          Sorry, request me error aaya hai.
+        </div>
+      `;
+    }
+
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  // Enter key press karne par message send karne ke liye
+  document.getElementById('chat-input')?.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+      sendMessage();
+    }
+  });
+  </script>
+
+</body>
+</html>
